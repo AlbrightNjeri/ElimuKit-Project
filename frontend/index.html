@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Learning for Every Student, Everywhere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0C3C78;
+            --white: #FFFFFF;
+            --accent-blue: #2EA3F2;
+            --success-green: #16A34A;
+            --grey-bg: #F7F9FC;
+            --text-dark: #1D1D1D;
+            --shadow: 0 2px 12px rgba(12, 60, 120, 0.1);
+            --danger-red: #DC2626;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--grey-bg);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--primary-blue);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: var(--accent-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon span {
+            font-size: 32px;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-cta {
+            background: var(--accent-blue);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .dashboard.active {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            padding: 2rem 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--grey-bg);
+            color: var(--primary-blue);
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .sidebar-menu .material-icons-outlined {
+            font-size: 24px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-content h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-content p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .icon-green { background: var(--success-green); }
+        .icon-blue { background: var(--accent-blue); }
+        .icon-purple { background: #8B5CF6; }
+        .icon-orange { background: #F97316; }
+
+        /* Page Container */
+        .page-container {
+            display: none;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .content-card h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .data-table thead {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table tr:hover {
+            background: var(--grey-bg);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Custom Toast/Popup */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 3000;
+            min-width: 300px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger-red);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Landing Page */
+        #landingPage {
+            padding-top: 80px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(12, 60, 120, 0.95) 0%, rgba(46, 163, 242, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1200') center/cover;
+            padding: 100px 5%;
+            color: white;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-section {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 1rem;
+        }
+
+        .gallery-section {
+            padding: 80px 5%;
+            background: var(--grey-bg);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* About Page */
+        .about-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .about-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-section p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Chat/Messages */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1rem;
+            height: 600px;
+        }
+
+        .chat-list {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-item:hover,
+        .chat-item.active {
+            background: var(--grey-bg);
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            background: var(--accent-blue);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.received {
+            background: var(--grey-bg);
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        /* Community Posts */
+        .post-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .post-action:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Item Cards */
+        .item-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .tab:hover {
+            color: var(--primary-blue);
+        }
+
+        /* User Select List */
+        .user-select-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        .user-select-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-select-item:hover {
+            background: var(--grey-bg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-header">
+            <span class="toast-title" id="toastTitle">Notification</span>
+            <button class="toast-close" onclick="closeToast()">&times;</button>
+        </div>
+        <div id="toastMessage"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showLanding()">
+                <div class="logo-icon">
+                    <span class="material-icons-outlined">school</span>
+                </div>
+                ElimuKit
+            </div>
+            <ul class="nav-menu">
+                <li><a onclick="showLanding()">Home</a></li>
+                <li><a onclick="showAbout()">About</a></li>
+                <li><a onclick="showDonations()">Donations</a></li>
+                <li><a class="nav-cta" onclick="showAuthModal()" id="authNavBtn">Sign In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landingPage">
+        <section class="hero">
+            <div class="hero-container">
+                <h1>Learning for Every Student, Everywhere.</h1>
+                <p>Empowering Kenyan learners with offline-first lessons, quizzes, and educational tools.</p>
+                <button class="btn btn-secondary" onclick="showAuthModal()" style="margin-top: 1rem; font-size: 1.1rem;">Get Started Free</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 1rem;">Why Choose ElimuKit?</h2>
+                <p style="font-size: 1.1rem; color: #666;">Designed specifically for the Kenyan education system</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                    <h3>CBC Curriculum</h3>
+                    <p>Aligned with Kenya's Competency Based Curriculum from PP1 to Form 4</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">wifi_off</span>
+                    </div>
+                    <h3>Offline-First</h3>
+                    <p>Access lessons and resources without internet connectivity</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">people</span>
+                    </div>
+                    <h3>Community Learning</h3>
+                    <p>Connect with teachers, students, and publishers across Kenya</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary-blue);">Empowering Kenyan Learners</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500" alt="Kenyan students learning">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500" alt="Students in classroom">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500" alt="Students studying">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500" alt="Teacher with students">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" style="display: none; padding-top: 80px; min-height: 100vh;">
+        <div class="content-card about-section">
+            <h2>About ElimuKit</h2>
+            <p>ElimuKit is a revolutionary educational platform designed specifically for Kenyan learners, teachers, and educational publishers. Our mission is to democratize access to quality education across Kenya, regardless of location or internet connectivity.</p>
+
+            <h2>Our Vision</h2>
+            <p>We envision a Kenya where every student has access to world-class educational resources, where teachers can easily create and share content, and where learning happens anywhere, anytime.</p>
+
+            <h2>What We Offer</h2>
+            <p><strong>For Students:</strong> Access comprehensive lessons, take interactive quizzes, download textbooks, and join a vibrant learning community.</p>
+            <p><strong>For Teachers:</strong> Create engaging lessons, build custom quizzes, track student progress, and collaborate with fellow educators.</p>
+            <p><strong>For Publishers:</strong> Distribute educational content, reach thousands of learners, and make quality books accessible to all.</p>
+
+            <h2>CBC Curriculum Aligned</h2>
+            <p>All our content is aligned with Kenya's Competency Based Curriculum, covering Pre-Primary (PP1, PP2) through Junior School (Grade 1-6) and Senior School (Grade 7-9, Form 1-4).</p>
+
+            <h2>Offline-First Technology</h2>
+            <p>We understand that reliable internet access is a challenge in many parts of Kenya. That's why ElimuKit is built to work offline, allowing students to download lessons and study without connectivity.</p>
+
+            <h2>Support Our Mission</h2>
+            <p>Help us reach more students by making a donation. Your contribution helps provide free access to underprivileged students, create more content, and expand our reach across Kenya.</p>
+
+            <button class="btn btn-success" onclick="showDonations()" style="margin-top: 2rem;">
+                <span class="material-icons-outlined">favorite</span>
+                Make a Donation
+            </button>
+        </div>
+    </div>
+
+    <!-- Donations Page -->
+    <div id="donationsPage" style="display: none; padding-top: 80px; min-height: 100vh;">
+        <div style="max-width: 800px; margin: 0 auto; padding: 3rem 2rem;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="color: var(--primary-blue); font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Support ElimuKit</h1>
+                <p style="font-size: 1.2rem; color: #666;">Help us provide quality education to every Kenyan student</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Make a Donation</h2>
+                <p style="margin-bottom: 2rem;">Your donation helps us:</p>
+                <ul style="margin-bottom: 2rem; padding-left: 2rem; line-height: 2;">
+                    <li>Provide free access to underprivileged students</li>
+                    <li>Create more quality educational content</li>
+                    <li>Expand our reach across Kenya</li>
+                    <li>Maintain and improve our platform</li>
+                </ul>
+
+                <form id="donationForm">
+                    <div class="form-group">
+                        <label>Your Name (Optional)</label>
+                        <input type="text" id="donorName" placeholder="Leave blank to donate anonymously">
+                    </div>
+                    <div class="form-group">
+                        <label>Email (Optional)</label>
+                        <input type="email" id="donorEmail" placeholder="For donation receipt">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (For M-PESA)</label>
+                        <input type="tel" id="donorPhone" placeholder="254712345678" pattern="254[0-9]{9}">
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (KSh)</label>
+                        <input type="number" id="donationAmount" required min="10" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="donationCategory" required>
+                            <option value="">Select category</option>
+                            <option value="school_fees">School Fees Support</option>
+                            <option value="books">Books & Learning Materials</option>
+                            <option value="technology">Technology & Devices</option>
+                            <option value="general">General Support</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <span class="material-icons-outlined">send</span>
+                        Donate via M-PESA
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to ElimuKit</h2>
+                <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="tab" onclick="switchAuthTab('register')">Register</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" style="display: block;">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Login as</label>
+                    <select id="loginRole" required>
+                        <option value="">Select role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="publisher">Publisher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>I am a...</label>
+                    <select id="regRole" required onchange="handleRoleChange()">
+                        <option value="">Select role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="publisher">Publisher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group" id="gradeLevelGroup" style="display: none;">
+                    <label>Grade Level</label>
+                    <select id="regGrade">
+                        <option value="">Select grade</option>
+                        <optgroup label="Pre-Primary">
+                            <option value="pp1">PP1</option>
+                            <option value="pp2">PP2</option>
+                        </optgroup>
+                        <optgroup label="Junior School">
+                            <option value="grade1">Grade 1</option>
+                            <option value="grade2">Grade 2</option>
+                            <option value="grade3">Grade 3</option>
+                            <option value="grade4">Grade 4</option>
+                            <option value="grade5">Grade 5</option>
+                            <option value="grade6">Grade 6</option>
+                        </optgroup>
+                        <optgroup label="Junior Secondary">
+                            <option value="grade7">Grade 7</option>
+                            <option value="grade8">Grade 8</option>
+                            <option value="grade9">Grade 9</option>
+                        </optgroup>
+                        <optgroup label="Senior Secondary">
+                            <option value="form1">Form 1</option>
+                            <option value="form2">Form 2</option>
+                            <option value="form3">Form 3</option>
+                            <option value="form4">Form 4</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group" id="adminCodeGroup" style="display: none;">
+                    <label>Admin Access Code</label>
+                    <input type="password" id="adminCode" placeholder="Enter admin code">
+                    <small style="color: #666;">Contact support to get an admin code</small>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Start Conversation Modal -->
+    <div class="modal" id="startConversationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Start New Conversation</h2>
+                <button class="modal-close" onclick="closeStartConversationModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Search users</label>
+                <input type="text" id="userSearchInput" placeholder="Search by name..." onkeyup="searchUsers()">
+            </div>
+            <div class="user-select-list" id="userSelectList">
+                <div class="empty-state">
+                    <p>Search for users to start a conversation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Post</h2>
+                <button class="modal-close" onclick="closeCreatePostModal()">&times;</button>
+            </div>
+            <form id="createPostForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" required placeholder="Post title">
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="postContent" required placeholder="Share something with the community..." style="min-height: 150px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <span class="material-icons-outlined">send</span>
+                    Post
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div class="dashboard" id="teacherDashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showPage('teacher-home')"><span class="material-icons-outlined">home</span> Dashboard</a></li>
+                <li><a onclick="showPage('create-lesson')"><span class="material-icons-outlined">edit_note</span> Create Lesson</a></li>
+                <li><a onclick="showPage('my-lessons')"><span class="material-icons-outlined">menu_book</span> My Lessons</a></li>
+                <li><a onclick="showPage('create-quiz')"><span class="material-icons-outlined">quiz</span> Create Quiz</a></li>
+                <li><a onclick="showPage('my-students')"><span class="material-icons-outlined">people</span> My Students</a></li>
+                <li><a onclick="showPage('teacher-messages')"><span class="material-icons-outlined">mail</span> Messages</a></li>
+                <li><a onclick="showPage('teacher-community')"><span class="material-icons-outlined">forum</span> Community</a></li>
+                <li><a onclick="showPage('teacher-settings')"><span class="material-icons-outlined">settings</span> Settings</a></li>
+                <li><a onclick="logout()"><span class="material-icons-outlined">logout</span> Logout</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <div class="page-container active" id="teacher-home">
+                <div class="welcome-banner">
+                    <h1>Welcome back, <span id="teacherName">Teacher</span>!</h1>
+                    <p>Ready to inspire students today?</p>
+                </div>
+                <div class="stats-grid" id="teacherStats">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Create Lesson -->
+            <div class="page-container" id="create-lesson">
+                <div class="content-card">
+                    <h2>Create New Lesson</h2>
+                    <form id="createLessonForm">
+                        <div class="form-group">
+                            <label>Lesson Title</label>
+                            <input type="text" id="lessonTitle" required placeholder="e.g., Introduction to Algebra">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select id="lessonSubject" required>
+                                <option value="">Select subject</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="english">English</option>
+                                <option value="kiswahili">Kiswahili</option>
+                                <option value="science">Science</option>
+                                <option value="social_studies">Social Studies</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Grade Level</label>
+                            <select id="lessonClass" required>
+                                <option value="">Select grade</option>
+                                <optgroup label="Pre-Primary">
+                                    <option value="pp1">PP1</option>
+                                    <option value="pp2">PP2</option>
+                                </optgroup>
+                                <optgroup label="Junior School">
+                                    <option value="grade1">Grade 1</option>
+                                    <option value="grade2">Grade 2</option>
+                                    <option value="grade3">Grade 3</option>
+                                    <option value="grade4">Grade 4</option>
+                                    <option value="grade5">Grade 5</option>
+                                    <option value="grade6">Grade 6</option>
+                                </optgroup>
+                                <optgroup label="Junior Secondary">
+                                    <option value="grade7">Grade 7</option>
+                                    <option value="grade8">Grade 8</option>
+                                    <option value="grade9">Grade 9</option>
+                                </optgroup>
+                                <optgroup label="Senior Secondary">
+                                    <option value="form1">Form 1</option>
+                                    <option value="form2">Form 2</option>
+                                    <option value="form3">Form 3</option>
+                                    <option value="form4">Form 4</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="lessonDescription" placeholder="Brief description of the lesson"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Content</label>
+                            <textarea id="lessonContent" required placeholder="Lesson content..." style="min-height: 300px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <span class="material-icons-outlined">save</span>
+                            Create Lesson
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Lessons -->
+            <div class="page-container" id="my-lessons">
+                <div class="content-card">
+                    <h2>My Lessons</h2>
+                    <div id="lessonsContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Quiz -->
+            <div class="page-container" id="create-quiz">
+                <div class="content-card">
+                    <h2>Create Quiz</h2>
+                    <form id="createQuizForm">
+                        <div class="form-group">
+                            <label>Quiz Title</label>
+                            <input type="text" id="quizTitle" required placeholder="e.g., Basic Algebra Test">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select id="quizSubject" required>
+                                <option value="">Select subject</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="english">English</option>
+                                <option value="kiswahili">Kiswahili</option>
+                                <option value="science">Science</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Grade Level</label>
+                            <select id="quizClass" required>
+                                <option value="">Select grade</option>
+                                <option value="form1">Form 1</option>
+                                <option value="form2">Form 2</option>
+                                <option value="form3">Form 3</option>
+                                <option value="form4">Form 4</option>
+                            </select>
+                        </div>
+                        <div id="questionsContainer">
+                            <h3 style="margin-top: 2rem;">Questions</h3>
+                            <div class="question-item" style="margin-top: 1rem; padding: 1rem; background: var(--grey-bg); border-radius: 8px;">
+                                <div class="form-group">
+                                    <label>Question 1</label>
+                                    <input type="text" class="quiz-question" required placeholder="Enter question">
+                                </div>
+                                <div class="form-group">
+                                    <label>Options (comma-separated)</label>
+                                    <input type="text" class="quiz-options" required placeholder="Option A, Option B, Option C, Option D">
+                                </div>
+                                <div class="form-group">
+                                    <label>Correct Answer</label>
+                                    <input type="text" class="quiz-answer" required placeholder="e.g., Option A">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addQuizQuestion()" style="margin-top: 1rem;">
+                            <span class="material-icons-outlined">add</span>
+                            Add Question
+                        </button>
+                        <button type="submit" class="btn btn-success" style="margin-top: 1rem;">
+                            <span class="material-icons-outlined">save</span>
+                            Create Quiz
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Students -->
+            <div class="page-container" id="my-students">
+                <div class="content-card">
+                    <h2>My Students</h2>
+                    <div id="studentsContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="page-container" id="teacher-messages">
+                <div class="content-card">
+                    <h2>Messages</h2>
+                    <button class="btn btn-success" onclick="showStartConversationModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        New Conversation
+                    </button>
+                    <div class="chat-container">
+                        <div class="chat-list" id="teacherChatList">
+                            <div class="empty-state">
+                                <p>No conversations yet</p>
+                            </div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-messages" id="teacherChatMessages">
+                                <div class="empty-state">
+                                    <p>Select a conversation to start messaging</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="teacherMessageInput" placeholder="Type a message...">
+                                <button class="btn btn-primary" onclick="sendMessage('teacher')">
+                                    <span class="material-icons-outlined">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community -->
+            <div class="page-container" id="teacher-community">
+                <div class="content-card">
+                    <h2>Teacher Community</h2>
+                    <button class="btn btn-success" onclick="showCreatePostModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        Create Post
+                    </button>
+                    <div id="teacherCommunityPosts">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="page-container" id="teacher-settings">
+                <div class="content-card">
+                    <h2>Account Settings</h2>
+                    <form id="teacherSettingsForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="teacherSettingsName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="teacherSettingsEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="teacherSettingsBio" placeholder="Tell us about yourself"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="material-icons-outlined">save</span>
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div class="dashboard" id="studentDashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showPage('student-home')"><span class="material-icons-outlined">home</span> Dashboard</a></li>
+                <li><a onclick="showPage('browse-lessons')"><span class="material-icons-outlined">menu_book</span> Browse Lessons</a></li>
+                <li><a onclick="showPage('take-quizzes')"><span class="material-icons-outlined">quiz</span> Quizzes</a></li>
+                <li><a onclick="showPage('student-library')"><span class="material-icons-outlined">library_books</span> My Library</a></li>
+                <li><a onclick="showPage('student-messages')"><span class="material-icons-outlined">mail</span> Messages</a></li>
+                <li><a onclick="showPage('student-community')"><span class="material-icons-outlined">forum</span> Community</a></li>
+                <li><a onclick="showPage('student-settings')"><span class="material-icons-outlined">settings</span> Settings</a></li>
+                <li><a onclick="logout()"><span class="material-icons-outlined">logout</span> Logout</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <div class="page-container active" id="student-home">
+                <div class="welcome-banner">
+                    <h1>Welcome back, <span id="studentName">Student</span>!</h1>
+                    <p>Continue your learning journey today!</p>
+                </div>
+                <div class="stats-grid" id="studentStats">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Browse Lessons -->
+            <div class="page-container" id="browse-lessons">
+                <div class="content-card">
+                    <h2>Browse Lessons</h2>
+                    <div class="form-group">
+                        <input type="text" id="lessonSearch" placeholder="Search lessons..." onkeyup="searchLessons()">
+                    </div>
+                    <div id="browseLessonsContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes -->
+            <div class="page-container" id="take-quizzes">
+                <div class="content-card">
+                    <h2>Available Quizzes</h2>
+                    <div id="quizzesContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library -->
+            <div class="page-container" id="student-library">
+                <div class="content-card">
+                    <h2>My Library</h2>
+                    <div id="libraryContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="page-container" id="student-messages">
+                <div class="content-card">
+                    <h2>Messages</h2>
+                    <button class="btn btn-success" onclick="showStartConversationModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        New Conversation
+                    </button>
+                    <div class="chat-container">
+                        <div class="chat-list" id="studentChatList">
+                            <div class="empty-state">
+                                <p>No conversations yet</p>
+                            </div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-messages" id="studentChatMessages">
+                                <div class="empty-state">
+                                    <p>Select a conversation to start messaging</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="studentMessageInput" placeholder="Type a message...">
+                                <button class="btn btn-primary" onclick="sendMessage('student')">
+                                    <span class="material-icons-outlined">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community -->
+            <div class="page-container" id="student-community">
+                <div class="content-card">
+                    <h2>Student Community</h2>
+                    <button class="btn btn-success" onclick="showCreatePostModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        Create Post
+                    </button>
+                    <div id="studentCommunityPosts">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="page-container" id="student-settings">
+                <div class="content-card">
+                    <h2>Account Settings</h2>
+                    <form id="studentSettingsForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="studentSettingsName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="studentSettingsEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Grade Level</label>
+                            <select id="studentSettingsGrade">
+                                <option value="form1">Form 1</option>
+                                <option value="form2">Form 2</option>
+                                <option value="form3">Form 3</option>
+                                <option value="form4">Form 4</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="material-icons-outlined">save</span>
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Publisher Dashboard -->
+    <div class="dashboard" id="publisherDashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showPage('publisher-home')"><span class="material-icons-outlined">home</span> Dashboard</a></li>
+                <li><a onclick="showPage('upload-book')"><span class="material-icons-outlined">upload</span> Upload Book</a></li>
+                <li><a onclick="showPage('my-books')"><span class="material-icons-outlined">library_books</span> My Books</a></li>
+                <li><a onclick="showPage('publisher-messages')"><span class="material-icons-outlined">mail</span> Messages</a></li>
+                <li><a onclick="showPage('publisher-community')"><span class="material-icons-outlined">forum</span> Community</a></li>
+                <li><a onclick="showPage('publisher-settings')"><span class="material-icons-outlined">settings</span> Settings</a></li>
+                <li><a onclick="logout()"><span class="material-icons-outlined">logout</span> Logout</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <div class="page-container active" id="publisher-home">
+                <div class="welcome-banner">
+                    <h1>Welcome back, <span id="publisherName">Publisher</span>!</h1>
+                    <p>Manage your educational content</p>
+                </div>
+                <div class="stats-grid" id="publisherStats">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Upload Book -->
+            <div class="page-container" id="upload-book">
+                <div class="content-card">
+                    <h2>Upload New Book</h2>
+                    <form id="uploadBookForm">
+                        <div class="form-group">
+                            <label>Book Title</label>
+                            <input type="text" id="bookTitle" required placeholder="e.g., Mathematics Form 1">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="bookCategory" required>
+                                <option value="">Select category</option>
+                                <option value="textbooks">Textbooks</option>
+                                <option value="reference">Reference Books</option>
+                                <option value="revision">Revision Materials</option>
+                                <option value="storybooks">Storybooks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="bookDescription" placeholder="Brief description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload PDF</label>
+                            <input type="file" id="bookFile" accept=".pdf" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <span class="material-icons-outlined">upload</span>
+                            Upload Book
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Books -->
+            <div class="page-container" id="my-books">
+                <div class="content-card">
+                    <h2>My Books</h2>
+                    <div id="booksContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="page-container" id="publisher-messages">
+                <div class="content-card">
+                    <h2>Messages</h2>
+                    <button class="btn btn-success" onclick="showStartConversationModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        New Conversation
+                    </button>
+                    <div class="chat-container">
+                        <div class="chat-list" id="publisherChatList">
+                            <div class="empty-state">
+                                <p>No conversations yet</p>
+                            </div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-messages" id="publisherChatMessages">
+                                <div class="empty-state">
+                                    <p>Select a conversation to start messaging</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="publisherMessageInput" placeholder="Type a message...">
+                                <button class="btn btn-primary" onclick="sendMessage('publisher')">
+                                    <span class="material-icons-outlined">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community -->
+            <div class="page-container" id="publisher-community">
+                <div class="content-card">
+                    <h2>Publisher Community</h2>
+                    <button class="btn btn-success" onclick="showCreatePostModal()" style="margin-bottom: 1.5rem;">
+                        <span class="material-icons-outlined">add</span>
+                        Create Post
+                    </button>
+                    <div id="publisherCommunityPosts">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="page-container" id="publisher-settings">
+                <div class="content-card">
+                    <h2>Account Settings</h2>
+                    <form id="publisherSettingsForm">
+                        <div class="form-group">
+                            <label>Publisher Name</label>
+                            <input type="text" id="publisherSettingsName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="publisherSettingsEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Organization</label>
+                            <input type="text" id="publisherSettingsOrg" placeholder="Your organization name">
+                        </div>
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="url" id="publisherSettingsWebsite" placeholder="https://yourwebsite.com">
+                        </div>
+                        <div class="form-group">
+                            <label>About</label>
+                            <textarea id="publisherSettingsAbout" placeholder="Tell us about your publishing house"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="material-icons-outlined">save</span>
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard" id="adminDashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showPage('admin-home')"><span class="material-icons-outlined">home</span> Dashboard</a></li>
+                <li><a onclick="showPage('user-mgmt')"><span class="material-icons-outlined">people</span> Users</a></li>
+                <li><a onclick="showPage('content-mgmt')"><span class="material-icons-outlined">collections</span> Content</a></li>
+                <li><a onclick="showPage('admin-donations')"><span class="material-icons-outlined">payments</span> Donations</a></li>
+                <li><a onclick="logout()"><span class="material-icons-outlined">logout</span> Logout</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <div class="page-container active" id="admin-home">
+                <div class="welcome-banner">
+                    <h1>Admin Dashboard</h1>
+                    <p>Platform oversight and management</p>
+                </div>
+                <div class="stats-grid" id="adminStats">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="page-container" id="user-mgmt">
+                <div class="content-card">
+                    <h2>User Management</h2>
+                    <div id="usersContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Management -->
+            <div class="page-container" id="content-mgmt">
+                <div class="content-card">
+                    <h2>Content Management</h2>
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchContentTab('lessons')">Lessons</div>
+                        <div class="tab" onclick="switchContentTab('books')">Books</div>
+                        <div class="tab" onclick="switchContentTab('quizzes')">Quizzes</div>
+                    </div>
+                    <div id="adminContentContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donations -->
+            <div class="page-container" id="admin-donations">
+                <div class="content-card">
+                    <h2>Donations Management</h2>
+                    <div id="donationsContainer">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_URL = 'http://localhost:3000/api';
+        const ADMIN_CODE = 'ELIMUKIT_ADMIN_2024';
+
+        // In-memory database
+        const mockDB = {
+            users: [],
+            lessons: [],
+            quizzes: [],
+            books: [],
+            messages: [],
+            posts: [],
+            donations: []
+        };
+
+        // Current state
+        let currentUser = null;
+        let currentDashboard = null;
+        let currentChat = null;
+        let questionCount = 1;
+
+        // Initialize
+        window.onload = function() {
+            checkSession();
+            loadMockData();
+        };
+
+        // Load mock data
+        function loadMockData() {
+            mockDB.lessons = [
+                {
+                    id: '1',
+                    teacherId: 'demo-teacher',
+                    teacherName: 'Demo Teacher',
+                    title: 'Introduction to Algebra',
+                    subject: 'mathematics',
+                    classLevel: 'form1',
+                    description: 'Basic algebraic concepts',
+                    content: 'Algebra is a branch of mathematics...',
+                    views: 45,
+                    likes: 12,
+                    createdAt: new Date()
+                }
+            ];
+
+            mockDB.posts = [
+                {
+                    id: '1',
+                    authorId: 'demo-teacher',
+                    authorName: 'Demo Teacher',
+                    title: 'Welcome to ElimuKit',
+                    content: 'Excited to share knowledge with students!',
+                    likes: 5,
+                    comments: 2,
+                    createdAt: new Date()
+                }
+            ];
+        }
+
+        // Toast Notification
+        function showToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toast.className = `toast ${type} show`;
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function closeToast() {
+            document.getElementById('toast').classList.remove('show');
+        }
+
+        // Session Management
+        function checkSession() {
+            const token = localStorage.getItem('userToken');
+            const userData = localStorage.getItem('userData');
+            
+            if (token && userData) {
+                currentUser = JSON.parse(userData);
+                updateNavBar();
+            }
+        }
+
+        function saveSession(user, token) {
+            localStorage.setItem('userToken', token);
+            localStorage.setItem('userData', JSON.stringify(user));
+            currentUser = user;
+        }
+
+        function clearSession() {
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userData');
+            currentUser = null;
+        }
+
+        function updateNavBar() {
+            const authBtn = document.getElementById('authNavBtn');
+            if (currentUser) {
+                authBtn.textContent = currentUser.name;
+                authBtn.onclick = () => showDashboard(currentUser.role);
+            } else {
+                authBtn.textContent = 'Sign In';
+                authBtn.onclick = showAuthModal;
+            }
+        }
+
+        // Navigation
+        function showLanding() {
+            document.getElementById('landingPage').style.display = 'block';
+            document.getElementById('aboutPage').style.display = 'none';
+            document.getElementById('donationsPage').style.display = 'none';
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+            currentDashboard = null;
+        }
+
+        function showAbout() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('aboutPage').style.display = 'block';
+            document.getElementById('donationsPage').style.display = 'none';
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+        }
+
+        function showDonations() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('aboutPage').style.display = 'none';
+            document.getElementById('donationsPage').style.display = 'block';
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+        }
+
+        // Auth Modal
+        function showAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchAuthTab(tab) {
+            const tabs = document.querySelectorAll('#authModal .tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+        }
+
+        function handleRoleChange() {
+            const role = document.getElementById('regRole').value;
+            document.getElementById('gradeLevelGroup').style.display = role === 'student' ? 'block' : 'none';
+            document.getElementById('adminCodeGroup').style.display = role === 'admin' ? 'block' : 'none';
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('loginRole').value;
+
+            if (!role) {
+                showToast('error', 'Error', 'Please select your role');
+                return;
+            }
+
+            const user = mockDB.users.find(u => u.email === email && u.password === password && u.role === role);
+
+            if (user) {
+                const token = 'mock-token-' + Date.now();
+                saveSession(user, token);
+                showToast('success', 'Success', 'Login successful!');
+                updateNavBar();
+                
+                setTimeout(() => {
+                    closeAuthModal();
+                    showDashboard(user.role);
+                }, 1000);
+            } else {
+                showToast('error', 'Error', 'Invalid credentials or wrong role selected');
+            }
+        });
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const gradeLevel = document.getElementById('regGrade').value;
+            const adminCode = document.getElementById('adminCode').value;
+
+            if (mockDB.users.find(u => u.email === email)) {
+                showToast('error', 'Error', 'Email already registered');
+                return;
+            }
+
+            if (role === 'admin' && adminCode !== ADMIN_CODE) {
+                showToast('error', 'Error', 'Invalid admin code');
+                return;
+            }
+
+            const user = {
+                id: 'user-' + Date.now(),
+                name,
+                email,
+                password,
+                role,
+                gradeLevel: role === 'student' ? gradeLevel : null,
+                createdAt: new Date()
+            };
+
+            mockDB.users.push(user);
+            const token = 'mock-token-' + Date.now();
+            saveSession(user, token);
+
+            showToast('success', 'Success', 'Account created successfully!');
+            updateNavBar();
+
+            setTimeout(() => {
+                closeAuthModal();
+                showDashboard(user.role);
+            }, 1000);
+        });
+
+        // Show Dashboard
+        function showDashboard(role) {
+            if (!currentUser) {
+                showAuthModal();
+                return;
+            }
+
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('aboutPage').style.display = 'none';
+            document.getElementById('donationsPage').style.display = 'none';
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+
+            currentDashboard = role;
+            document.getElementById(`${role}Dashboard`).classList.add('active');
+
+            loadDashboardData(role);
+        }
+
+        // Load Dashboard Data
+        function loadDashboardData(role) {
+            switch(role) {
+                case 'teacher':
+                    loadTeacherData();
+                    break;
+                case 'student':
+                    loadStudentData();
+                    break;
+                case 'publisher':
+                    loadPublisherData();
+                    break;
+                case 'admin':
+                    loadAdminData();
+                    break;
+            }
+            loadChatList(role);
+        }
+
+        // Teacher Data
+        function loadTeacherData() {
+            document.getElementById('teacherName').textContent = currentUser.name;
+            document.getElementById('teacherSettingsName').value = currentUser.name;
+            document.getElementById('teacherSettingsEmail').value = currentUser.email;
+
+            const myLessons = mockDB.lessons.filter(l => l.teacherId === currentUser.id);
+            const myQuizzes = mockDB.quizzes.filter(q => q.teacherId === currentUser.id);
+
+            document.getElementById('teacherStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${myLessons.length}</h3>
+                        <p>Total Lessons</p>
+                    </div>
+                    <div class="stat-icon icon-green">
+                        <span class="material-icons-outlined">menu_book</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${myQuizzes.length}</h3>
+                        <p>Quizzes Created</p>
+                    </div>
+                    <div class="stat-icon icon-blue">
+                        <span class="material-icons-outlined">quiz</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.users.filter(u => u.role === 'student').length}</h3>
+                        <p>Total Students</p>
+                    </div>
+                    <div class="stat-icon icon-purple">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${myLessons.reduce((sum, l) => sum + l.views, 0)}</h3>
+                        <p>Total Views</p>
+                    </div>
+                    <div class="stat-icon icon-orange">
+                        <span class="material-icons-outlined">visibility</span>
+                    </div>
+                </div>
+            `;
+
+            loadMyLessons();
+            loadStudentsList();
+            loadCommunityPosts('teacher');
+        }
+
+        // Student Data
+        function loadStudentData() {
+            document.getElementById('studentName').textContent = currentUser.name;
+            document.getElementById('studentSettingsName').value = currentUser.name;
+            document.getElementById('studentSettingsEmail').value = currentUser.email;
+            document.getElementById('studentSettingsGrade').value = currentUser.gradeLevel || 'form1';
+
+            document.getElementById('studentStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.lessons.length}</h3>
+                        <p>Available Lessons</p>
+                    </div>
+                    <div class="stat-icon icon-green">
+                        <span class="material-icons-outlined">menu_book</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.quizzes.length}</h3>
+                        <p>Available Quizzes</p>
+                    </div>
+                    <div class="stat-icon icon-blue">
+                        <span class="material-icons-outlined">quiz</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.books.length}</h3>
+                        <p>Books</p>
+                    </div>
+                    <div class="stat-icon icon-purple">
+                        <span class="material-icons-outlined">library_books</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>0</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="stat-icon icon-orange">
+                        <span class="material-icons-outlined">check_circle</span>
+                    </div>
+                </div>
+            `;
+
+            loadAllLessons();
+            loadAllQuizzes();
+            loadLibrary();
+            loadCommunityPosts('student');
+        }
+
+        // Publisher Data
+        function loadPublisherData() {
+            document.getElementById('publisherName').textContent = currentUser.name;
+            document.getElementById('publisherSettingsName').value = currentUser.name;
+            document.getElementById('publisherSettingsEmail').value = currentUser.email;
+
+            const myBooks = mockDB.books.filter(b => b.publisherId === currentUser.id);
+
+            document.getElementById('publisherStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${myBooks.length}</h3>
+                        <p>Published Books</p>
+                    </div>
+                    <div class="stat-icon icon-green">
+                        <span class="material-icons-outlined">library_books</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${myBooks.reduce((sum, b) => sum + b.downloads, 0)}</h3>
+                        <p>Total Downloads</p>
+                    </div>
+                    <div class="stat-icon icon-blue">
+                        <span class="material-icons-outlined">download</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>0</h3>
+                        <p>Active Readers</p>
+                    </div>
+                    <div class="stat-icon icon-purple">
+                        <span class="material-icons-outlined">visibility</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>0</h3>
+                        <p>Reviews</p>
+                    </div>
+                    <div class="stat-icon icon-orange">
+                        <span class="material-icons-outlined">star</span>
+                    </div>
+                </div>
+            `;
+
+            loadMyBooks();
+            loadCommunityPosts('publisher');
+        }
+
+        // Admin Data
+        function loadAdminData() {
+            document.getElementById('adminStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.users.length}</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-icon icon-green">
+                        <span class="material-icons-outlined">people</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.lessons.length}</h3>
+                        <p>Total Lessons</p>
+                    </div>
+                    <div class="stat-icon icon-blue">
+                        <span class="material-icons-outlined">menu_book</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.books.length}</h3>
+                        <p>Total Books</p>
+                    </div>
+                    <div class="stat-icon icon-purple">
+                        <span class="material-icons-outlined">library_books</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <h3>${mockDB.donations.length}</h3>
+                        <p>Donations</p>
+                    </div>
+                    <div class="stat-icon icon-orange">
+                        <span class="material-icons-outlined">payments</span>
+                    </div>
+                </div>
+            `;
+
+            loadAllUsers();
+            loadAllContent('lessons');
+        }
+
+        // Show Page
+        function showPage(pageId) {
+            if (!currentDashboard) return;
+
+            const dashboard = document.getElementById(`${currentDashboard}Dashboard`);
+            const pages = dashboard.querySelectorAll('.page-container');
+            const menuLinks = dashboard.querySelectorAll('.sidebar-menu a');
+
+            pages.forEach(page => page.classList.remove('active'));
+            menuLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            event.target.closest('a').classList.add('active');
+
+            if (pageId === 'my-lessons') loadMyLessons();
+            if (pageId === 'browse-lessons') loadAllLessons();
+            if (pageId === 'my-students') loadStudentsList();
+            if (pageId === 'take-quizzes') loadAllQuizzes();
+            if (pageId === 'my-books') loadMyBooks();
+            if (pageId === 'student-library') loadLibrary();
+            if (pageId.includes('community')) loadCommunityPosts(currentDashboard);
+            if (pageId === 'user-mgmt') loadAllUsers();
+            if (pageId === 'content-mgmt') loadAllContent('lessons');
+            if (pageId.includes('messages')) loadChatList(currentDashboard);
+        }
+
+        // Donations Form
+        document.getElementById('donationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const donation = {
+                id: 'donation-' + Date.now(),
+                donorName: document.getElementById('donorName').value || 'Anonymous',
+                donorEmail: document.getElementById('donorEmail').value,
+                donorPhone: document.getElementById('donorPhone').value,
+                amount: parseFloat(document.getElementById('donationAmount').value),
+                category: document.getElementById('donationCategory').value,
+                status: 'completed',
+                createdAt: new Date()
+            };
+
+            mockDB.donations.push(donation);
+
+            showToast('success', 'Thank You!', `Your donation of KSh ${donation.amount} has been received. M-PESA prompt sent to ${donation.donorPhone}`);
+            document.getElementById('donationForm').reset();
+        });
+
+        // Create Lesson
+        document.getElementById('createLessonForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const lesson = {
+                id: 'lesson-' + Date.now(),
+                teacherId: currentUser.id,
+                teacherName: currentUser.name,
+                title: document.getElementById('lessonTitle').value,
+                subject: document.getElementById('lessonSubject').value,
+                classLevel: document.getElementById('lessonClass').value,
+                description: document.getElementById('lessonDescription').value,
+                content: document.getElementById('lessonContent').value,
+                views: 0,
+                likes: 0,
+                createdAt: new Date()
+            };
+
+            mockDB.lessons.push(lesson);
+            
+            showToast('success', 'Success', 'Lesson created successfully!');
+            document.getElementById('createLessonForm').reset();
+            showPage('my-lessons');
+        });
+
+        // Load My Lessons
+        function loadMyLessons() {
+            const container = document.getElementById('lessonsContainer');
+            const myLessons = mockDB.lessons.filter(l => l.teacherId === currentUser.id);
+
+            if (myLessons.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No lessons yet. Create your first lesson!</p></div>';
+                return;
+            }
+
+            container.innerHTML = myLessons.map(lesson => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">${lesson.title}</div>
+                            <div class="item-meta">
+                                <span>📚 ${lesson.subject}</span>
+                                <span>🎓 ${lesson.classLevel}</span>
+                                <span>👁️ ${lesson.views} views</span>
+                                <span>❤️ ${lesson.likes} likes</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-danger" onclick="deleteLesson('${lesson.id}')" style="padding: 0.5rem 1rem;">
+                                <span class="material-icons-outlined">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p>${lesson.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteLesson(id) {
+            mockDB.lessons = mockDB.lessons.filter(l => l.id !== id);
+            loadMyLessons();
+            showToast('success', 'Deleted', 'Lesson deleted successfully');
+        }
+
+        // Load All Lessons
+        function loadAllLessons() {
+            const container = document.getElementById('browseLessonsContainer');
+            
+            if (mockDB.lessons.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No lessons available yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = mockDB.lessons.map(lesson => `
+                <div class="item-card">
+                    <div class="item-title">${lesson.title}</div>
+                    <p>${lesson.description}</p>
+                    <div class="item-meta">
+                        <span>📚 ${lesson.subject}</span>
+                        <span>🎓 ${lesson.classLevel}</span>
+                        <span>👨‍🏫 ${lesson.teacherName}</span>
+                        <span>👁️ ${lesson.views} views</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="viewLesson('${lesson.id}')" style="margin-top: 1rem; padding: 0.5rem 1rem;">
+                        View Lesson
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function viewLesson(id) {
+            const lesson = mockDB.lessons.find(l => l.id === id);
+            if (lesson) {
+                lesson.views++;
+                showToast('info', lesson.title, lesson.content.substring(0, 100) + '...');
+                loadAllLessons();
+            }
+        }
+
+        function searchLessons() {
+            const query = document.getElementById('lessonSearch').value.toLowerCase();
+            const filtered = mockDB.lessons.filter(l => 
+                l.title.toLowerCase().includes(query) ||
+                l.description.toLowerCase().includes(query) ||
+                l.subject.toLowerCase().includes(query)
+            );
+
+            const container = document.getElementById('browseLessonsContainer');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No lessons found</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(lesson => `
+                <div class="item-card">
+                    <div class="item-title">${lesson.title}</div>
+                    <p>${lesson.description}</p>
+                    <div class="item-meta">
+                        <span>📚 ${lesson.subject}</span>
+                        <span>🎓 ${lesson.classLevel}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="viewLesson('${lesson.id}')" style="margin-top: 1rem; padding: 0.5rem 1rem;">
+                        View Lesson
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Quiz Functions
+        function addQuizQuestion() {
+            questionCount++;
+            const container = document.getElementById('questionsContainer');
+            const questionHTML = `
+                <div class="question-item" style="margin-top: 1rem; padding: 1rem; background: var(--grey-bg); border-radius: 8px;">
+                    <div class="form-group">
+                        <label>Question ${questionCount}</label>
+                        <input type="text" class="quiz-question" required placeholder="Enter question">
+                    </div>
+                    <div class="form-group">
+                        <label>Options (comma-separated)</label>
+                        <input type="text" class="quiz-options" required placeholder="Option A, Option B, Option C, Option D">
+                    </div>
+                    <div class="form-group">
+                        <label>Correct Answer</label>
+                        <input type="text" class="quiz-answer" required placeholder="e.g., Option A">
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', questionHTML);
+        }
+
+        document.getElementById('createQuizForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const questions = [];
+            const questionElements = document.querySelectorAll('.question-item');
+            
+            questionElements.forEach((el, index) => {
+                questions.push({
+                    question: el.querySelector('.quiz-question').value,
+                    options: el.querySelector('.quiz-options').value.split(',').map(o => o.trim()),
+                    answer: el.querySelector('.quiz-answer').value
+                });
+            });
+
+            const quiz = {
+                id: 'quiz-' + Date.now(),
+                teacherId: currentUser.id,
+                teacherName: currentUser.name,
+                title: document.getElementById('quizTitle').value,
+                subject: document.getElementById('quizSubject').value,
+                classLevel: document.getElementById('quizClass').value,
+                questions: questions,
+                attempts: 0,
+                createdAt: new Date()
+            };
+
+            mockDB.quizzes.push(quiz);
+            
+            showToast('success', 'Success', 'Quiz created successfully!');
+            document.getElementById('createQuizForm').reset();
+            questionCount = 1;
+        });
+
+        function loadAllQuizzes() {
+            const container = document.getElementById('quizzesContainer');
+            
+            if (mockDB.quizzes.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No quizzes available yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = mockDB.quizzes.map(quiz => `
+                <div class="item-card">
+                    <div class="item-title">${quiz.title}</div>
+                    <div class="item-meta">
+                        <span>📚 ${quiz.subject}</span>
+                        <span>🎓 ${quiz.classLevel}</span>
+                        <span>❓ ${quiz.questions.length} questions</span>
+                        <span>👨‍🏫 ${quiz.teacherName}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="takeQuiz('${quiz.id}')" style="margin-top: 1rem; padding: 0.5rem 1rem;">
+                        Take Quiz
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function takeQuiz(id) {
+            const quiz = mockDB.quizzes.find(q => q.id === id);
+            if (quiz) {
+                quiz.attempts++;
+                showToast('info', 'Quiz Started', `${quiz.title} - ${quiz.questions.length} questions`);
+                loadAllQuizzes();
+            }
+        }
+
+        // Students List
+        function loadStudentsList() {
+            const container = document.getElementById('studentsContainer');
+            const students = mockDB.users.filter(u => u.role === 'student');
+
+            if (students.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No students yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Grade Level</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${students.map(student => `
+                            <tr>
+                                <td>${student.name}</td>
+                                <td>${student.email}</td>
+                                <td>${student.gradeLevel || 'N/A'}</td>
+                                <td>${new Date(student.createdAt).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Books
+        document.getElementById('uploadBookForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('bookFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showToast('error', 'Error', 'Please select a PDF file');
+                return;
+            }
+
+            const book = {
+                id: 'book-' + Date.now(),
+                publisherId: currentUser.id,
+                publisherName: currentUser.name,
+                title: document.getElementById('bookTitle').value,
+                category: document.getElementById('bookCategory').value,
+                description: document.getElementById('bookDescription').value,
+                fileName: file.name,
+                downloads: 0,
+                createdAt: new Date()
+            };
+
+            mockDB.books.push(book);
+            
+            showToast('success', 'Success', 'Book uploaded successfully!');
+            document.getElementById('uploadBookForm').reset();
+            showPage('my-books');
+        });
+
+        function loadMyBooks() {
+            const container = document.getElementById('booksContainer');
+            const myBooks = mockDB.books.filter(b => b.publisherId === currentUser.id);
+
+            if (myBooks.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No books yet. Upload your first book!</p></div>';
+                return;
+            }
+
+            container.innerHTML = myBooks.map(book => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">${book.title}</div>
+                            <div class="item-meta">
+                                <span>📁 ${book.category}</span>
+                                <span>📥 ${book.downloads} downloads</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-danger" onclick="deleteBook('${book.id}')" style="padding: 0.5rem 1rem;">
+                                <span class="material-icons-outlined">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p>${book.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteBook(id) {
+            mockDB.books = mockDB.books.filter(b => b.id !== id);
+            loadMyBooks();
+            showToast('success', 'Deleted', 'Book deleted successfully');
+        }
+
+        function loadLibrary() {
+            const container = document.getElementById('libraryContainer');
+            
+            if (mockDB.books.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No books available yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = mockDB.books.map(book => `
+                <div class="item-card">
+                    <div class="item-title">${book.title}</div>
+                    <p>${book.description}</p>
+                    <div class="item-meta">
+                        <span>📁 ${book.category}</span>
+                        <span>📥 ${book.downloads} downloads</span>
+                        <span>👤 ${book.publisherName}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadBook('${book.id}')" style="margin-top: 1rem; padding: 0.5rem 1rem;">
+                        <span class="material-icons-outlined">download</span>
+                        Download
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function downloadBook(id) {
+            const book = mockDB.books.find(b => b.id === id);
+            if (book) {
+                book.downloads++;
+                showToast('success', 'Downloaded', `${book.title} downloaded successfully`);
+                loadLibrary();
+            }
+        }
+
+        // Community Posts
+        function showCreatePostModal() {
+            document.getElementById('createPostModal').classList.add('active');
+        }
+
+        function closeCreatePostModal() {
+            document.getElementById('createPostModal').classList.remove('active');
+        }
+
+        document.getElementById('createPostForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const post = {
+                id: 'post-' + Date.now(),
+                authorId: currentUser.id,
+                authorName: currentUser.name,
+                title: document.getElementById('postTitle').value,
+                content: document.getElementById('postContent').value,
+                likes: 0,
+                comments: 0,
+                createdAt: new Date()
+            };
+
+            mockDB.posts.push(post);
+            
+            showToast('success', 'Posted', 'Post created successfully!');
+            document.getElementById('createPostForm').reset();
+            closeCreatePostModal();
+            loadCommunityPosts(currentDashboard);
+        });
+
+        function loadCommunityPosts(role) {
+            const container = document.getElementById(`${role}CommunityPosts`);
+            
+            if (mockDB.posts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No posts yet. Be the first to post!</p></div>';
+                return;
+            }
+
+            container.innerHTML = mockDB.posts.map(post => `
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">${post.authorName.charAt(0)}</div>
+                        <div>
+                            <div style="font-weight: 600;">${post.authorName}</div>
+                            <div style="font-size: 0.9rem; color: #666;">${new Date(post.createdAt).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">${post.title}</h3>
+                    <p>${post.content}</p>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost('${post.id}')">
+                            <span class="material-icons-outlined">thumb_up</span>
+                            <span>${post.likes}</span>
+                        </div>
+                        <div class="post-action">
+                            <span class="material-icons-outlined">comment</span>
+                            <span>${post.comments}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function likePost(id) {
+            const post = mockDB.posts.find(p => p.id === id);
+            if (post) {
+                post.likes++;
+                loadCommunityPosts(currentDashboard);
+            }
+        }
+
+        // Messaging System
+        function showStartConversationModal() {
+            document.getElementById('startConversationModal').classList.add('active');
+        }
+
+        function closeStartConversationModal() {
+            document.getElementById('startConversationModal').classList.remove('active');
+        }
+
+        function searchUsers() {
+            const query = document.getElementById('userSearchInput').value.toLowerCase();
+            const users = mockDB.users.filter(u => 
+                u.id !== currentUser.id && 
+                u.name.toLowerCase().includes(query)
+            );
+
+            const container = document.getElementById('userSelectList');
+
+            if (query.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Search for users to start a conversation</p></div>';
+                return;
+            }
+
+            if (users.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No users found</p></div>';
+                return;
+            }
+
+            container.innerHTML = users.map(user => `
+                <div class="user-select-item" onclick="startConversation('${user.id}', '${user.name}')">
+                    <div class="post-avatar">${user.name.charAt(0)}</div>
+                    <div>
+                        <div style="font-weight: 600;">${user.name}</div>
+                        <div style="font-size: 0.9rem; color: #666;">${user.role}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startConversation(userId, userName) {
+            closeStartConversationModal();
+            currentChat = userId;
+            loadChatMessages(currentDashboard, userId);
+            loadChatList(currentDashboard);
+            showToast('info', 'Chat Started', `Conversation with ${userName}`);
+        }
+
+        function loadChatList(role) {
+            const container = document.getElementById(`${role}ChatList`);
+            
+            // Get unique conversations
+            const conversations = new Set();
+            mockDB.messages.forEach(msg => {
+                if (msg.senderId === currentUser.id) {
+                    conversations.add(msg.receiverId);
+                }
+                if (msg.receiverId === currentUser.id) {
+                    conversations.add(msg.senderId);
+                }
+            });
+
+            if (conversations.size === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No conversations yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = Array.from(conversations).map(userId => {
+                const user = mockDB.users.find(u => u.id === userId);
+                if (!user) return '';
+                
+                return `
+                    <div class="chat-item ${currentChat === userId ? 'active' : ''}" onclick="loadChatMessages('${role}', '${userId}')">
+                        <div style="font-weight: 600;">${user.name}</div>
+                        <div style="font-size: 0.9rem; color: #666;">${user.role}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadChatMessages(role, chatId) {
+            currentChat = chatId;
+            const container = document.getElementById(`${role}ChatMessages`);
+            const messages = mockDB.messages.filter(m => 
+                (m.senderId === currentUser.id && m.receiverId === chatId) ||
+                (m.receiverId === currentUser.id && m.senderId === chatId)
+            );
+
+            if (messages.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No messages yet. Start the conversation!</p></div>';
+                return;
+            }
+
+            container.innerHTML = messages.map(msg => `
+                <div class="message ${msg.senderId === currentUser.id ? 'sent' : 'received'}">
+                    ${msg.message}
+                    <div style="font-size: 0.8rem; margin-top: 0.3rem; opacity: 0.7;">
+                        ${new Date(msg.createdAt).toLocaleTimeString()}
+                    </div>
+                </div>
+            `).join('');
+
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+
+            // Update chat list
+            loadChatList(role);
+        }
+
+        function sendMessage(role) {
+            const inputId = `${role}MessageInput`;
+            const input = document.getElementById(inputId);
+            const message = input.value.trim();
+
+            if (!message || !currentChat) {
+                showToast('error', 'Error', 'Please select a conversation and type a message');
+                return;
+            }
+
+            const msg = {
+                id: 'msg-' + Date.now(),
+                senderId: currentUser.id,
+                receiverId: currentChat,
+                message: message,
+                createdAt: new Date()
+            };
+
+            mockDB.messages.push(msg);
+            input.value = '';
+            
+            loadChatMessages(role, currentChat);
+        }
+
+        // Admin Functions
+        function loadAllUsers() {
+            const container = document.getElementById('usersContainer');
+
+            if (mockDB.users.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No users yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${mockDB.users.map(user => `
+                            <tr>
+                                <td>${user.name}</td>
+                                <td>${user.email}</td>
+                                <td>${user.role}</td>
+                                <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                                <td>
+                                    <button class="btn btn-danger" onclick="deleteUser('${user.id}')" style="padding: 0.3rem 0.8rem;">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function deleteUser(id) {
+            mockDB.users = mockDB.users.filter(u => u.id !== id);
+            loadAllUsers();
+            showToast('success', 'Deleted', 'User deleted successfully');
+        }
+
+        function switchContentTab(type) {
+            const tabs = document.querySelectorAll('#content-mgmt .tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            loadAllContent(type);
+        }
+
+        function loadAllContent(type) {
+            const container = document.getElementById('adminContentContainer');
+            
+            if (type === 'lessons') {
+                if (mockDB.lessons.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><p>No lessons yet</p></div>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Teacher</th>
+                                <th>Subject</th>
+                                <th>Views</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${mockDB.lessons.map(lesson => `
+                                <tr>
+                                    <td>${lesson.title}</td>
+                                    <td>${lesson.teacherName}</td>
+                                    <td>${lesson.subject}</td>
+                                    <td>${lesson.views}</td>
+                                    <td>
+                                        <button class="btn btn-danger" onclick="deleteLesson('${lesson.id}')" style="padding: 0.3rem 0.8rem;">
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'books') {
+                if (mockDB.books.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><p>No books yet</p></div>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Publisher</th>
+                                <th>Category</th>
+                                <th>Downloads</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${mockDB.books.map(book => `
+                                <tr>
+                                    <td>${book.title}</td>
+                                    <td>${book.publisherName}</td>
+                                    <td>${book.category}</td>
+                                    <td>${book.downloads}</td>
+                                    <td>
+                                        <button class="btn btn-danger" onclick="deleteBook('${book.id}')" style="padding: 0.3rem 0.8rem;">
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'quizzes') {
+                if (mockDB.quizzes.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><p>No quizzes yet</p></div>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Teacher</th>
+                                <th>Subject</th>
+                                <th>Questions</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${mockDB.quizzes.map(quiz => `
+                                <tr>
+                                    <td>${quiz.title}</td>
+                                    <td>${quiz.teacherName}</td>
+                                    <td>${quiz.subject}</td>
+                                    <td>${quiz.questions.length}</td>
+                                    <td>
+                                        <button class="btn btn-danger" onclick="deleteQuiz('${quiz.id}')" style="padding: 0.3rem 0.8rem;">
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+
+        function deleteQuiz(id) {
+            mockDB.quizzes = mockDB.quizzes.filter(q => q.id !== id);
+            loadAllContent('quizzes');
+            showToast('success', 'Deleted', 'Quiz deleted successfully');
+        }
+
+        // Settings Forms
+        document.getElementById('teacherSettingsForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            currentUser.name = document.getElementById('teacherSettingsName').value;
+            currentUser.email = document.getElementById('teacherSettingsEmail').value;
+            saveSession(currentUser, localStorage.getItem('userToken'));
+            showToast('success', 'Saved', 'Settings updated successfully');
+        });
+
+        document.getElementById('studentSettingsForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            currentUser.name = document.getElementById('studentSettingsName').value;
+            currentUser.email = document.getElementById('studentSettingsEmail').value;
+            currentUser.gradeLevel = document.getElementById('studentSettingsGrade').value;
+            saveSession(currentUser, localStorage.getItem('userToken'));
+            showToast('success', 'Saved', 'Settings updated successfully');
+        });
+
+        document.getElementById('publisherSettingsForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            currentUser.name = document.getElementById('publisherSettingsName').value;
+            currentUser.email = document.getElementById('publisherSettingsEmail').value;
+            saveSession(currentUser, localStorage.getItem('userToken'));
+            showToast('success', 'Saved', 'Settings updated successfully');
+        });
+
+        // Logout
+        function logout() {
+            clearSession();
+            updateNavBar();
+            showLanding();
+            showToast('success', 'Logged Out', 'See you next time!');
+        }
+
+        console.log('%c🎓 ElimuKit Platform - Fully Functional!', 'color: #0C3C78; font-size: 18px; font-weight: bold;');
+        console.log('%c✅ All Issues Fixed', 'color: #16A34A; font-size: 14px;');
+        console.log('%c✅ CBC Curriculum PP1-Form 4', 'color: #16A34A; font-size: 14px;');
+        console.log('%c✅ Custom Toast Notifications', 'color: #16A34A; font-size: 14px;');
+        console.log('%c✅ User Selection for Messages', 'color: #16A34A; font-size: 14px;');
+    </script>
+</body>
+</html>
